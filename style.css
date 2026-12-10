@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    touch-action: none;
+}
+
+body {
+    overflow: hidden;
+    background: #080b12;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg,#06101d,#19354b);
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    color: #00eaff;
+    font-size: clamp(30px, 8vw, 48px);
+    text-shadow: 0 0 20px #00eaff;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #00eaff;
+    margin-bottom: 15px;
+}
+
+p {
+    margin: 8px;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 8px;
+    width: min(280px, 90%);
+    border: 0;
+    border-radius: 15px;
+    background: #00d9ff;
+    color: #001018;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 0 15px #00d9ff66;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.secondary {
+    background: #24384e;
+    color: white;
+    box-shadow: 0 0 12px #00eaff33;
+}
+
+#hud {
+    position: fixed;
+    top: 12px;
+    left: 10px;
+    right: 10px;
+    z-index: 10;
+    display: none;
+    justify-content: space-between;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 5px black;
+}
+
+#controls {
+    position: fixed;
+    bottom: calc(45px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.group {
+    display: flex;
+    gap: 10px;
+}
+
+.ctrl {
+    width: clamp(55px, 16vw, 75px);
+    height: clamp(55px, 16vw, 75px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 27px;
+    background: #07131ddd;
+    border: 2px solid #00eaff;
+    box-shadow: 0 0 15px #00eaff55;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.fire {
+    background: #ff3030;
+    border-color: #ff7777;
+    box-shadow: 0 0 18px #ff3030;
+}
+
+#gameOver {
+    display: none;
+}
+
+.colors {
+    display: flex;
+    gap: 12px;
+    margin: 15px;
+}
+
+.colorBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid white;
+    padding: 0;
+    margin: 0;
+}
+
+@media (max-height: 500px) {
+    #controls {
+        bottom: 15px;
+    }
+
+    .ctrl {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    button {
+        padding: 10px;
+        margin: 5px;
+    }
+}

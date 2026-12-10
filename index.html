@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ZONA EXTREMA</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- MENU PRINCIPAL -->
+
+<div id="menu" class="menu">
+
+<h1>⚡ ZONA EXTREMA</h1>
+
+<p>ESQUIVA • DISPARA • SOBREVIVE</p>
+
+<p>🏆 Récord: <span id="bestMenu">0</span></p>
+<p>🪙 Monedas: <span id="menuCoins">0</span></p>
+
+<button onclick="startGame()">🎮 JUGAR</button>
+
+<button onclick="showCustomize()" class="secondary">
+🎨 PERSONALIZAR AVIÓN
+</button>
+
+<button onclick="showUpgrade()" class="secondary">
+🚀 MEJORAR AVIÓN
+</button>
+
+</div>
+
+<!-- PERSONALIZAR -->
+
+<div id="customize" class="menu hidden">
+
+<h1>🎨 PERSONALIZAR</h1>
+
+<p>Selecciona el color de tu avión</p>
+
+<div class="colors">
+<button class="colorBtn" style="background:#00eaff"
+onclick="changeColor('#00eaff')"></button>
+
+<button class="colorBtn" style="background:#ff3030"
+onclick="changeColor('#ff3030')"></button>
+
+<button class="colorBtn" style="background:#00ff88"
+onclick="changeColor('#00ff88')"></button>
+
+<button class="colorBtn" style="background:#ffcc00"
+onclick="changeColor('#ffcc00')"></button>
+
+<button class="colorBtn" style="background:#b700ff"
+onclick="changeColor('#b700ff')"></button>
+</div>
+
+<canvas id="preview" width="150" height="150"
+style="width:150px;height:150px;"></canvas>
+
+<button onclick="showMenu()">🏠 VOLVER</button>
+
+</div>
+
+<!-- MEJORAS -->
+
+<div id="upgrade" class="menu hidden">
+
+<h1>🚀 MEJORAS</h1>
+
+<p>🪙 Monedas disponibles: <span id="upgradeCoins">0</span></p>
+
+<p>❤️ Vidas: <span id="upgradeLives">3</span></p>
+<button onclick="buyLives()">❤️ +1 VIDA (100 monedas)</button>
+
+<p>⚡ Velocidad: <span id="upgradeSpeed">8</span></p>
+<button onclick="buySpeed()">⚡ + VELOCIDAD (150 monedas)</button>
+
+<p>🔥 Disparo: <span id="upgradeFire">10</span></p>
+<button onclick="buyFire()">🔥 DISPARO RÁPIDO (200 monedas)</button>
+
+<button class="secondary" onclick="showMenu()">🏠 VOLVER</button>
+
+</div>
+
+<!-- GAME OVER -->
+
+<div id="gameOver" class="menu">
+
+<h1>💥 GAME OVER</h1>
+
+<p id="finalScore"></p>
+<p id="finalCoins"></p>
+<p id="recordText"></p>
+
+<button onclick="startGame()">🔄 REINTENTAR</button>
+<button class="secondary" onclick="showMenu()">🏠 MENÚ</button>
+
+</div>
+
+<!-- HUD -->
+
+<div id="hud">
+<div>❤️ <span id="lives">3</span></div>
+<div>⭐ <span id="score">0</span></div>
+<div>🪙 <span id="coins">0</span></div>
+</div>
+
+<!-- CONTROLES -->
+
+<div id="controls">
+
+<div class="group">
+<div class="ctrl" id="left">◀</div>
+<div class="ctrl" id="right">▶</div>
+</div>
+
+<div class="group">
+<div class="ctrl" id="up">▲</div>
+<div class="ctrl fire" id="fire">🔥</div>
+</div>
+
+</div>
+
+<canvas id="game"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
